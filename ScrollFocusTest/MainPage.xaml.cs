@@ -2,23 +2,18 @@
 {
     public partial class MainPage : ContentPage
     {
-        int count = 0;
-
         public MainPage()
         {
             InitializeComponent();
         }
 
-        private void OnCounterClicked(object? sender, EventArgs e)
-        {
-            count++;
+		protected override async void OnAppearing()
+		{
+			base.OnAppearing();
 
-            if (count == 1)
-                CounterBtn.Text = $"Clicked {count} time";
-            else
-                CounterBtn.Text = $"Clicked {count} times";
+            await Task.Delay(1000);
 
-            SemanticScreenReader.Announce(CounterBtn.Text);
-        }
-    }
+            _carousel.ItemsSource = Enumerable.Range(1, 5).Select(i => $"Page {i}").ToList();
+		}
+	}
 }
